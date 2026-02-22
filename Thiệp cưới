@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp Cưới Trần Phú & Nguyệt Nhi</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f8f3ea;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.cover{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#f5efe6;
+}
+
+.open-btn{
+  padding:15px 35px;
+  font-size:18px;
+  background:#b22222;
+  color:white;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+}
+
+.content{
+  display:none;
+  padding:30px;
+  animation:fadeIn 2s ease-in;
+}
+
+h1{
+  color:#b22222;
+  font-size:40px;
+}
+
+.date{
+  font-size:22px;
+  margin:15px 0;
+}
+
+.countdown{
+  font-size:20px;
+  margin:20px 0;
+  color:#333;
+}
+
+.rsvp-btn{
+  padding:12px 30px;
+  background:#b22222;
+  color:white;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* Hoa rơi */
+.flower{
+  position:fixed;
+  top:-10px;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+  opacity:0.7;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Nhạc nền -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Màn hình mở -->
+<div class="cover">
+  <h2>TÂN HÔN</h2>
+  <h1>Trần Phú & Nguyệt Nhi</h1>
+  <button class="open-btn" onclick="openInvite()">MỞ THIỆP</button>
+</div>
+
+<!-- Nội dung -->
+<div class="content" id="invite">
+  <h1>Trần Phú & Nguyệt Nhi</h1>
+  <div class="date">02.03.2026</div>
+  <div>Thứ Ba - 14h</div>
+
+  <div class="countdown" id="countdown"></div>
+
+  <p>Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi.</p>
+
+  <button class="rsvp-btn" onclick="alert('Cảm ơn bạn đã xác nhận tham dự!')">
+    XÁC NHẬN THAM DỰ
+  </button>
+</div>
+
+<script>
+function openInvite(){
+  document.querySelector(".cover").style.display="none";
+  document.querySelector(".content").style.display="block";
+  document.getElementById("music").play();
+}
+
+/* Đếm ngược */
+var weddingDate = new Date("Mar 2, 2026 14:00:00").getTime();
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = weddingDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+  document.getElementById("countdown").innerHTML =
+    "Còn " + days + " ngày " + hours + " giờ " + minutes + " phút";
+
+}, 1000);
+
+/* Hoa rơi */
+function createFlower(){
+  const flower = document.createElement("div");
+  flower.classList.add("flower");
+  flower.style.left = Math.random() * window.innerWidth + "px";
+  flower.style.animationDuration = (3 + Math.random()*5) + "s";
+  document.body.appendChild(flower);
+
+  setTimeout(()=>flower.remove(),8000);
+}
+
+setInterval(createFlower,500);
+</script>
+
+</body>
+</html>
